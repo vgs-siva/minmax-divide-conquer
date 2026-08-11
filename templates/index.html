@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Min-Max by Divide and Conquer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="app-header">
+  <h1>Finding Min-Max by Divide and Conquer</h1>
+  <p class="subtitle">Enter your own array, or generate one — compare the tournament-pairing Divide &amp; Conquer method against a naive linear scan.</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="compare">Compare</button>
+  <button class="tab-btn" data-tab="stepthrough">Step-Through Visualizer</button>
+  <button class="tab-btn" data-tab="benchmark">Benchmark</button>
+</nav>
+
+<main>
+
+  <!-- ===================== COMPARE TAB ===================== -->
+  <section id="compare" class="tab-panel active">
+    <div class="generator-toolbar">
+      <label>Generate:</label>
+      <input type="number" id="gen-size" value="20" min="1" style="width:80px">
+      <button id="btn-generate" class="secondary-btn">Generate Array</button>
+    </div>
+
+    <form id="compare-form" class="input-form">
+      <div class="field">
+        <label for="compare-array">Array (comma-separated, any order)</label>
+        <textarea id="compare-array" rows="3">42,17,88,3,56,91,12,77,29,64,8,50,33,71,5,60</textarea>
+      </div>
+      <button type="submit" class="primary-btn">Run Comparison</button>
+    </form>
+
+    <div id="compare-error" class="error-box hidden"></div>
+
+    <div id="compare-results" class="results hidden">
+      <div class="minmax-banner" id="minmax-banner"></div>
+      <div class="result-cards" id="result-cards"></div>
+      <div class="chart-grid">
+        <div class="chart-box"><canvas id="comparisons-chart"></canvas></div>
+        <div class="chart-box"><canvas id="time-chart"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STEP-THROUGH TAB ===================== -->
+  <section id="stepthrough" class="tab-panel">
+    <form id="step-form" class="input-form">
+      <div class="field">
+        <label for="step-array">Array (max 64 elements)</label>
+        <textarea id="step-array" rows="2">42,17,88,3,56,91,12,77,29,64,8,50,33,71,5,60</textarea>
+      </div>
+      <button type="submit" class="primary-btn">Load Trace</button>
+    </form>
+
+    <div id="step-error" class="error-box hidden"></div>
+
+    <div id="step-visualizer" class="hidden">
+      <div class="array-display" id="array-display"></div>
+
+      <div class="step-controls">
+        <button id="step-prev" class="secondary-btn">&larr; Prev</button>
+        <span id="step-counter">Step 0 / 0</span>
+        <button id="step-next" class="secondary-btn">Next &rarr;</button>
+        <button id="step-play" class="secondary-btn">▶ Auto-play</button>
+      </div>
+
+      <div class="step-info" id="step-info"></div>
+
+      <div class="call-stack-box">
+        <h4>Active recursive calls (call stack)</h4>
+        <div id="call-stack" class="call-stack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BENCHMARK TAB ===================== -->
+  <section id="benchmark" class="tab-panel">
+    <form id="benchmark-form" class="input-form">
+      <div class="field-row">
+        <div class="field">
+          <label for="bench-min">Min array size</label>
+          <input type="number" id="bench-min" value="1000" min="2">
+        </div>
+        <div class="field">
+          <label for="bench-max">Max array size</label>
+          <input type="number" id="bench-max" value="100000" min="2">
+        </div>
+        <div class="field">
+          <label for="bench-steps">Data points</label>
+          <input type="number" id="bench-steps" value="6" min="2" max="12">
+        </div>
+        <div class="field">
+          <label for="bench-trials">Trials per size</label>
+          <input type="number" id="bench-trials" value="5" min="1" max="10">
+        </div>
+      </div>
+      <button type="submit" class="primary-btn">Run Benchmark</button>
+    </form>
+
+    <div id="benchmark-error" class="error-box hidden"></div>
+    <div id="benchmark-loading" class="hidden">Running trials across array sizes, this may take a moment...</div>
+
+    <div id="benchmark-results" class="hidden">
+      <div class="chart-box"><canvas id="benchmark-time-chart"></canvas></div>
+      <div class="chart-box"><canvas id="benchmark-comparisons-chart"></canvas></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Divide &amp; Conquer: ~3n/2 comparisons (exact 3⌈n/2⌉ − 2 when n is a power of two) &nbsp;|&nbsp; Naive linear scan: 2(n−1) comparisons &nbsp;|&nbsp; Both O(n) time</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
